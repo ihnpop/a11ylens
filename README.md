@@ -4,6 +4,7 @@
 > Built for **Code for Change Global 2026**
 
 [![Live App](https://img.shields.io/badge/Live_Demo-GitHub_Pages-1E3A8A?style=flat-square)](https://ihnpop.github.io/a11ylens/)
+[![Video Demo](https://img.shields.io/badge/YouTube-Demo_Video-DC2626?style=flat-square)](https://youtu.be/DqSaPQ9WSuc)
 [![License](https://img.shields.io/badge/License-MIT-047857?style=flat-square)](./LICENSE)
 
 ![A11yLens Cover](./docs/cover.png)

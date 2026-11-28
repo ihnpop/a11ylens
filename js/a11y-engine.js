@@ -56,7 +56,7 @@ const JARGON_MAP = [
   [/\baccommodate\b/gi, 'house'],
   [/\bestablished\b/gi, 'opened'],
   [/\bverification of residency\b/gi, 'address check'],
-  [/\bimmunization services\b/gi, 'free shots'],
+  [/\bimmunization services\b/gi, 'vaccine shots'],
   [/\bimmunization\b/gi, 'vaccine'],
   [/\bdocumentation\b/gi, 'forms'],
   [/\bassistance\b/gi, 'help'],
