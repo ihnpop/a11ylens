@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A11yLens — WCAG 2.2 Contrast, Color-Blindness &amp; Plain-Language Accessibility Studio</title>
+    <meta
+      name="description"
+      content="Zero-server digital inclusion workbench: exact WCAG 2.2 AA/AAA contrast audit, Vienot color-blindness simulation, plain-language simplifier, and one-click compliant palette solver."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1E3A8A"/>
+            <circle cx="16" cy="16" r="7" stroke="#FFFFFF" stroke-width="2.4"/>
+            <circle cx="16" cy="16" r="2.8" fill="#34D399"/>
+          </svg>
+          <div>
+            <div class="brand-name">A11yLens</div>
+            <div class="brand-sub">WCAG 2.2 AAA Contrast · Color-Blindness CVD · Plain-Language Studio</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="tag-pill">Zero-Server · 100% Private</span>
+          <button type="button" id="btn-export-css" class="btn-outline">Export Accessible CSS</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container shell">
+      <section class="hero-grid">
+        <div class="hero-card">
+          <h1>Make every public notice readable for all 1.3 billion people with disabilities.</h1>
+          <p>
+            Over 96% of community portals fail basic WCAG contrast, break for 300M color-blind readers, or lock critical health and emergency guidance behind college-level jargon. A11yLens audits color contrast across four vision deficiencies, flags bureaucratic jargon, and auto-fixes both in one click.
+          </p>
+        </div>
+
+        <div class="verdict-panel fail" id="verdict-panel" aria-live="polite">
+          <div class="verdict-head">
+            <span class="verdict-label">Digital Inclusion Audit Verdict</span>
+            <span class="mono verdict-badge" id="verdict-badge">AUDITING</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-cell">
+              <span class="kpi-k">Inclusion Score</span>
+              <strong class="mono kpi-v" id="kpi-score">—</strong>
+              <span class="kpi-s">Visual + Cognitive</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-k">WCAG Contrast</span>
+              <strong class="mono kpi-v" id="kpi-contrast">—</strong>
+              <span class="kpi-s" id="kpi-wcag">—</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-k">Worst CVD Ratio</span>
+              <strong class="mono kpi-v" id="kpi-cvd">—</strong>
+              <span class="kpi-s">4 color-blind modes</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-k">Readability</span>
+              <strong class="mono kpi-v" id="kpi-grade">—</strong>
+              <span class="kpi-s" id="kpi-jargon">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-bar" aria-label="Community presets and auto-remediation">
+        <div class="preset-group">
+          <button type="button" class="preset-btn active" data-preset="clinic_portal">Community Health Clinic</button>
+          <button type="button" class="preset-btn" data-preset="flood_alert">Emergency Flood Alert</button>
+          <button type="button" class="preset-btn" data-preset="aid_notice">Student Financial Aid Letter</button>
+        </div>
+        <div class="action-group">
+          <button type="button" id="btn-fix-all" class="btn-solid">Auto-Fix to WCAG AAA + Plain Language</button>
+          <button type="button" id="btn-reset" class="btn-outline" hidden>Restore Original</button>
+        </div>
+      </section>
+
+      <div class="delta-banner" id="delta-banner" hidden>
+        <strong>Inclusion Remediation Applied:</strong>
+        <span id="delta-text">—</span>
+      </div>
+
+      <div class="workbench">
+        <!-- LEFT COLUMN: Palette & Copy Inputs + Jargon Diagnostics -->
+        <div class="col-stack">
+          <article class="panel">
+            <h2>Color Palette &amp; Civic Copy Editor</h2>
+            <p class="panel-sub">Test any foreground/background hex pair and public notice copy.</p>
+
+            <div class="color-row">
+              <div class="color-field">
+                <label for="in-fg-hex">Text Color</label>
+                <div class="color-inputs">
+                  <input id="in-fg-color" type="color" aria-label="Text color picker" />
+                  <input id="in-fg-hex" type="text" class="mono" maxlength="7" />
+                </div>
+              </div>
+              <div class="color-field">
+                <label for="in-bg-hex">Background Color</label>
+                <div class="color-inputs">
+                  <input id="in-bg-color" type="color" aria-label="Background color picker" />
+                  <input id="in-bg-hex" type="text" class="mono" maxlength="7" />
+                </div>
+              </div>
+            </div>
+
+            <div class="text-field">
+              <label for="in-title">Notice Headline</label>
+              <input id="in-title" type="text" />
+            </div>
+
+            <div class="text-field">
+              <label for="in-body">Public Notice / Instruction Copy</label>
+              <textarea id="in-body" rows="5"></textarea>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h2>Plain-Language &amp; Jargon Diagnostics</h2>
+            <p class="panel-sub">Complex bureaucratic terms that block non-native speakers, seniors, and cognitive accessibility.</p>
+            <div id="jargon-list" class="jargon-list"></div>
+          </article>
+        </div>
+
+        <!-- RIGHT COLUMN: Live Simulated Vision Preview + CVD Matrix -->
+        <div class="col-stack">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Live Vision-Deficiency Preview</h2>
+                <p class="panel-sub">Click any vision mode below to experience how readers actually perceive this notice.</p>
+              </div>
+              <span class="mono mode-tag" id="preview-mode-tag">Typical Vision</span>
+            </div>
+
+            <div id="preview-card" class="preview-card">
+              <h3 id="preview-title">Notice Headline</h3>
+              <p id="preview-body">Notice body text.</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h2>WCAG 2.2 Contrast Across Color-Vision Deficiencies</h2>
+            <p class="panel-sub">Computed with Viénot (1999) sRGB CVD simulation matrices and W3C relative luminance.</p>
+            <div id="cvd-matrix" class="cvd-matrix"></div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p><strong>Accessibility Methodology:</strong> W3C WCAG 2.2 relative luminance contrast formula, Viénot color-vision deficiency transform matrices, binary-search minimum-shift AAA solver, and Flesch-Kincaid plain-language readability engine.</p>
+        <p class="mono">A11yLens · Code for Change Global · Zero-Server · MIT License</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
